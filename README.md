@@ -1,70 +1,55 @@
-# Nick (Mingzhe Zhang) · 张名哲
+# Nick (Mingzhe Zhang) / 张名哲
 
-**[English](#english) · [中文简介](#中文简介)**
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-nick.cloudvistaai.com-0f172a?style=flat-square)](https://nick.cloudvistaai.com)
-[![PingCrew](https://img.shields.io/badge/Product-getpingcrew.com-1d4ed8?style=flat-square)](https://getpingcrew.com)
-[![SantaPet](https://img.shields.io/badge/Overseas_AI_SaaS-xmaspet.com-047857?style=flat-square)](https://xmaspet.com)
-[![Email](https://img.shields.io/badge/Email-take18over%40gmail.com-374151?style=flat-square)](mailto:take18over@gmail.com)
+[English](#english) · [中文](#中文)
 
 ---
 
 <a id="english"></a>
 ## English
 
-**AI Systems & Full-Stack Engineer** · Building production multi-agent orchestration runtimes, high-throughput data pipelines, and end-to-end overseas AI products.
+Full-stack & backend engineer based in China (UTC+8).
 
-### Engineering Highlights
+Most of my work sits at the intersection of **backend reliability** and **practical AI agent tooling**—specifically the unglamorous parts that make agents actually usable in daily work: keeping interactive chat responsive while long tasks run, preventing multi-agent spam in team chats, keeping token costs predictable, and shipping full web products without a large team.
 
-| Production Pillar | Verified Scale & Architecture |
-| --- | --- |
-| **Multi-Agent Orchestration & MCP** | `5+5` fast/slow dual-lane concurrency queue, 5-stage task acceptance state machine, RBAC tool isolation, human approval gates, and abort/timeout recovery (`PingCrew` / `SuperAgent`) |
-| **High-Throughput Streaming** | Built and operated a **3,000 msg/s** real-time Solana on-chain streaming pipeline with **1-year continuous uptime** |
-| **Enterprise Data Backend** | Multi-tenant cybersecurity telemetry & analytics backend on **Go, PostgreSQL, ClickHouse, Kafka, and Redis** |
-| **Tiered Agent Memory** | L1/L2/L3 hierarchical memory indexing **6,000+ multi-source records** with context compression and deterministic retrieval |
-| **End-to-End Overseas AI SaaS** | Full-stack solo delivery on **Cloudflare Workers, D1, R2, Stripe/Creem**, multimodal generation, and SEO/GEO funnels (`xmaspet.com`) |
+My workflow is deliberately human-led, AI-accelerated: I design the boundaries, data models, and failure modes myself, and use Codex / Claude Code heavily to speed up implementation, refactoring, and test coverage.
 
-### Public Engineering Repositories
+### What I've Built & Run
 
-> Core commercial products (`PingCrew`, `SuperAgent`, `FlashDesk`, `SantaPet`) live in private repositories and are available for live architecture walkthroughs during interviews. Below are curated public editions of core engineering components:
+- **PingCrew / SuperAgent** ([getpingcrew.com](https://getpingcrew.com)) — Personal & team agent control plane in TypeScript/Node.js. Split into `5+5` fast/slow concurrency lanes, 5-stage task states, role-based tool gating, and approval gates for risky writes. *(Core repo is private; extracted runtime primitives are public below.)*
+- **High-throughput data & crypto pipelines** — Previously worked on multi-tenant cybersecurity backends (Go, ClickHouse, PostgreSQL, Kafka, Redis). Also built and maintained a Solana real-time stream pipeline handling ~3,000 msg/s continuously for a year.
+- **SantaPet** ([xmaspet.com](https://xmaspet.com)) — Solo overseas AI web app built on Cloudflare Workers, D1, R2, and Stripe/Creem billing, from generation flow to SEO/checkout.
+- **Tiered personal memory workbench** — Local L1/L2/L3 index over 6,000+ notes and logs to keep agent context small and deterministic.
 
-- **[`agent-runtime-core-public`](https://github.com/FDmitnick/agent-runtime-core-public)** *(TypeScript · Node.js)* — Production-extracted multi-agent runtime primitives: `5+5` dual-lane turn queue with scoped cancellation & timeout, coordinator workflow state machine, immutable streaming step hub, RBAC policy & tool-gating engine, and token accounting.
-- **[`backend-common-public`](https://github.com/FDmitnick/backend-common-public)** *(Go)* — Production backend infrastructure components for **Kafka, ClickHouse, and Redis**.
-- **[`receiptsift-public`](https://github.com/FDmitnick/receiptsift-public)** *(Python)* — Structured PDF receipt parsing, source-linked review, and batch processing pipeline.
+### Public Repositories
 
-### Core Stack
+- **[agent-runtime-core-public](https://github.com/FDmitnick/agent-runtime-core-public)** *(TypeScript)* — Extracted runtime primitives from the coordinator: dual-lane turn queue, workflow state machine, RBAC/tenant checks, stream hub, and token accounting.
+- **[backend-common-public](https://github.com/FDmitnick/backend-common-public)** *(Go)* — Kafka batch consumer, ClickHouse time-range queries, and Redis batch cache with backfill.
+- **[receiptsift-public](https://github.com/FDmitnick/receiptsift-public)** *(Python)* — PDF receipt/invoice extraction with local OCR fallback, source-linked review, and resumable batch runs.
 
-- **AI & Agents**: Multi-Agent Orchestration, MCP, Tool Calling, Context Compression, Tiered Memory, OpenAI / Gemini / Claude APIs, Claude Code & Codex Workflows
-- **Backend & Data**: TypeScript / Node.js, Go, Python, PostgreSQL, ClickHouse, Kafka, Redis, SQLite, Cloudflare Workers / D1 / R2
-- **Frontend & Cross-Platform**: React, Next.js, Tailwind CSS, Flutter / Cross-Platform Low-Latency Clients (macOS / Windows / Android / iOS)
-
-*Open to full-time remote AI Systems, AI Agent Infrastructure, and AI-Native Full-Stack / Backend roles (UTC+8, flexible overlap with US/EU/APAC teams).*
+Site: [nick.cloudvistaai.com](https://nick.cloudvistaai.com) · Email: [take18over@gmail.com](mailto:take18over@gmail.com)
 
 ---
 
-<a id="中文简介"></a>
-## 中文简介
+<a id="中文"></a>
+## 中文
 
-**AI 系统架构 & AI-Native 全栈/后端工程师** · 专注生产级多 Agent 编排运行时、高吞吐数据后端与海外 AI 产品端到端交付。
+全栈 & 后端工程师，Base 中国（UTC+8），目前在看纯远程机会。
 
-### 核心工程实绩
+这几年做的事情基本围绕两条线：**高并发数据后端**，以及**把 AI Agent 真正用到日常生产里**。比起做炫酷的套壳 Demo，我花更多精力在那些容易踩坑的脏活上——比如怎么防止一个 3 分钟的重推理把前台对话堵死、怎么控制多 Agent 在群里不互相刷屏、怎么用分层索引压住 Token 成本，以及一个人把海外站从代码到支付收款完整跑通。
 
-| 核心能力支柱 | 生产级规模与架构落地 |
-| --- | --- |
-| **多 Agent 编排与 MCP 控制面** | 自研 `5+5` 快慢双通道并发队列、五阶段任务验收状态机、硬 RBAC 工具权限隔离、高风险操作人工审批闸门与超时/取消恢复（`PingCrew` / `SuperAgent`） |
-| **高吞吐实时链上数据流** | 独立研发并运维 **Solana 3,000 条/秒** 实时数据流系统，**连续稳定运行 1 年** |
-| **企业级多租户数据后端** | 大型网安数据后台经验，核心技术栈 **Go / PostgreSQL / ClickHouse / Kafka / Redis** |
-| **L1/L2/L3 分层记忆引擎** | 索引 **6,000+ 多源记录**，实现分层检索、上下文压缩与 Token 成本控制 |
-| **独立出海 AI SaaS 全链路** | 单人端到端上线海外 AI 产品（`xmaspet.com`），打通 **Cloudflare Workers / D1 / R2 + Stripe/Creem 支付 + 多模态生成 + SEO/GEO 转化漏斗** |
+我的研发习惯是「人定边界、AI 提效」：架构拆分、状态流转和异常兜底自己把关，具体编码、单测和重构重度结合 Codex / Claude Code 并行推进，最终一律以自动化测试和线上稳定运行为准。
 
-### 公开工程仓库导航
+### 做过且在跑的东西
 
-> 核心商业产品（`PingCrew`、`SuperAgent`、`FlashDesk`、`SantaPet`）位于私有仓库，面试时可随时进行线上演示与源码讲解。以下为脱敏抽离的核心工程公开版：
+- **PingCrew / SuperAgent**（[getpingcrew.com](https://getpingcrew.com)）：面向个人和团队的 Agent 控制面（TypeScript / Node.js），拆了 `5+5` 快慢双通道并发队列、五阶段任务验收、按角色隔离工具权限、高风险写操作人工审批。（商业主仓私有，核心运行时代码已脱敏抽离到下方公开仓。）
+- **高并发后端与链上实时流**：此前在网安公司做 Go / ClickHouse / PostgreSQL / Kafka / Redis 多租户数据后台；另外独立开发并维护过每秒约 3,000 条的 Solana 实时数据流，连续稳跑了一年。
+- **SantaPet**（[xmaspet.com](https://xmaspet.com)）：一个人跑通的海外 AI 应用，基于 Cloudflare Workers / D1 / R2 + Stripe/Creem 收款，覆盖生成链路到转化漏斗。
+- **分层记忆工作台**：给自己的 6,000+ 条笔记与会话做了 L1/L2/L3 分层索引，让 Agent 只按需拿上下文，不乱塞 Prompt。
 
-- **[`agent-runtime-core-public`](https://github.com/FDmitnick/agent-runtime-core-public)** *（TypeScript · Node.js · 中英双语）* — 多 Agent 运行时核心原语：`5+5` 快慢双通道队列、Coordinator/串行/并行工作流状态机、不可变流式事件中心、RBAC 与多租户防泄漏闸门、Token 计量（零外部依赖，自带单元测试）。
-- **[`backend-common-public`](https://github.com/FDmitnick/backend-common-public)** *（Go · 中英双语）* — 面向 **Kafka、ClickHouse、Redis** 的高并发后端基础设施组件。
-- **[`receiptsift-public`](https://github.com/FDmitnick/receiptsift-public)** *（Python · 中英双语）* — PDF 票据结构化解析、原文定位复核与断点续传批处理系统。
+### 公开代码
 
-### 寻求机会
+- **[agent-runtime-core-public](https://github.com/FDmitnick/agent-runtime-core-public)**（TypeScript）：从控制面抽离的运行时核心——双通道队列、工作流状态机、RBAC 与多租户校验、流式事件分发、Token 统计。
+- **[backend-common-public](https://github.com/FDmitnick/backend-common-public)**（Go）：Kafka 批消费、ClickHouse 分页查询、Redis 批量缓存回填组件。
+- **[receiptsift-public](https://github.com/FDmitnick/receiptsift-public)**（Python）：PDF 票据解析与批处理，带本地 OCR 兜底和原文高亮核对。
 
-寻求全职纯远程 **AI Agent 基础设施 / AI-Native 全栈 / 高并发后端** 岗位（Base 中国 UTC+8，可灵活配合北美/欧洲/亚太重叠时段沟通）。
+个人站：[nick.cloudvistaai.com](https://nick.cloudvistaai.com) · 邮箱：[take18over@gmail.com](mailto:take18over@gmail.com)
